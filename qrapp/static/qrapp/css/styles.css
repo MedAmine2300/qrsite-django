@@ -1,0 +1,55 @@
+/* Background gradient */
+body {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Glass card effect */
+.card-glass {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Linktree Buttons */
+.link-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.25s;
+    text-align: center;
+}
+
+.link-card:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-3px);
+}
+
+/* Avatar */
+.avatar-circle {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* QR Preview */
+.qr-preview {
+    max-width: 240px;
+    border-radius: 12px;
+}
+
+.main-container {
+    padding-top: 30px;
+    padding-bottom: 50px;
+}

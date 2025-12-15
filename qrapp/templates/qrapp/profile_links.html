@@ -1,0 +1,39 @@
+{% extends 'qrapp/base.html' %}
+
+{% block title %}Profil : {{ profile.slug }} | QR Links Studio{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+
+        <div class="card card-glass text-center p-4">
+
+            <!-- Avatar -->
+            <div class="avatar-circle mx-auto mb-3">
+                <span class="fs-1 fw-bold">
+                    {{ profile.title|default:profile.slug|first|upper }}
+                </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="fw-bold mb-1">{{ profile.title|default:profile.slug }}</h3>
+            <p class="text-secondary mb-4">Tous mes liens en un seul endroit</p>
+
+            <!-- Links -->
+            <div class="d-grid gap-3">
+                {% for link in profile.links.all %}
+                <a href="{{ link.url }}" target="_blank" class="link-card text-decoration-none">
+                    {{ link.label }}
+                </a>
+                {% empty %}
+                <p class="text-secondary">Aucun lien ajouté.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

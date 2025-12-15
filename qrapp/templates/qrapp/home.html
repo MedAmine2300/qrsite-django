@@ -1,0 +1,79 @@
+{% extends 'qrapp/base.html' %}
+
+{% block title %}Générateur de QR | QR Links Studio{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-glass p-4 p-md-5">
+
+            <h2 class="mb-3 fw-bold">🎨 Générateur de QR Code</h2>
+            <p class="text-secondary mb-4">
+                Personnalisez votre QR code avec couleurs, taille et téléchargez-le instantanément.
+            </p>
+
+            <form method="get" action="{% url 'home' %}" class="row g-3">
+
+
+                <div class="col-12">
+                    <label class="form-label">Lien ou texte</label>
+                    <input type="text" name="data" class="form-control"
+                           placeholder="https://exemple.com" required
+                           value="{{ request.GET.data }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Couleur du QR</label>
+                    <input type="color" name="fill_color" class="form-control form-control-color"
+                           value="{{ request.GET.fill_color|default:'#000000' }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Couleur du fond</label>
+                    <input type="color" name="back_color" class="form-control form-control-color"
+                           value="{{ request.GET.back_color|default:'#ffffff' }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Taille (box_size)</label>
+                    <input type="number" name="box_size" class="form-control"
+                           min="5" max="20" value="{{ request.GET.box_size|default:'10' }}">
+                </div>
+
+                <div class="col-12 text-end mt-3">
+                    <button class="btn btn-primary px-4" type="submit">
+                        Générer QR Code
+                    </button>
+                </div>
+
+            </form>
+
+            {% if request.GET.data %}
+            <hr class="my-4">
+
+            <h4 class="fw-bold mb-3">Votre QR Code :</h4>
+
+            <div class="text-center mb-3">
+                <img
+                    src="{% url 'qr_image' %}?data={{ request.GET.data|urlencode }}&fill_color={{ request.GET.fill_color|default:'#000000'|urlencode }}&back_color={{ request.GET.back_color|default:'#ffffff'|urlencode }}&box_size={{ request.GET.box_size|default:'10' }}"
+                    class="qr-preview shadow-lg rounded p-3 bg-dark"
+                    alt="QR Code">
+            </div>
+
+            <div class="text-center mt-3">
+                <a class="btn btn-outline-light fw-bold px-4 py-2 rounded-pill shadow"
+                   style="border-width: 2px;"
+                   download="qrcode.png"
+                   href="{% url 'qr_image' %}?data={{ request.GET.data|urlencode }}&fill_color={{ request.GET.fill_color|default:'#000000'|urlencode }}&back_color={{ request.GET.back_color|default:'#ffffff'|urlencode }}&box_size={{ request.GET.box_size|default:'10' }}">
+                    ⬇ Télécharger le QR Code
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
